@@ -1,0 +1,49 @@
+project:
+  name: bone-fracture
+  seed: 42
+
+paths:
+  data_root: /kaggle/input/mura-v11/MURA-v1.1
+  output_dir: /kaggle/working/outputs
+
+model:
+  backbone: resnet50
+  pretrained: true
+  freeze_backbone: false
+  num_outputs: 1
+
+image:
+  size: 224
+  channels: 3
+
+transforms:
+  horizontal_flip: false
+  rotation_degrees: 10
+  brightness: 0.10
+  contrast: 0.10
+
+training:
+  epochs: 10
+  batch_size: 32
+  num_workers: 2
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  optimizer: adamw
+  scheduler: reduce_on_plateau
+  mixed_precision: false
+
+validation:
+  batch_size: 32
+  threshold: 0.5
+
+logging:
+  use_tensorboard: false
+  use_wandb: true
+  wandb_project: bone-fracture
+  wandb_run_name: null
+
+benchmark:
+  backend: ipex
+  batch_size: 16
+  warmup: 10
+  iterations: 100

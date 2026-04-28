@@ -1,0 +1,10 @@
+torch
+torchvision
+numpy
+pillow
+pyyaml
+pytest
+scikit-learn
+wandb
+psutil
+tqdm
